@@ -1,0 +1,128 @@
+program ej;
+type
+  subN=4..10;
+  subT=1..4;
+  subC=1..12;
+  
+  alumno=record
+    DNI:integer;
+    nomyape:string; 
+    nota:subN;
+    turno:subT;
+    presente:vectorpresente;
+  end;
+  lista=^nodo;
+  nodo=record
+    dato:alumno;
+    sig:lista;
+  end;
+
+  vectorpresente = array [subC] of boolean;//se dispone
+  
+  vectorcontador = array [subT]of integer;
+
+procedure cargarlista(var L:lista);//se dispone
+
+procedure inicializarvector(var v:vectorcontador);
+var
+  i:integer;
+begin
+  for i := 1 to 4 do begin
+    v[i]:=0;
+  end;
+end;
+
+procedure insertaradelante(var L:lista;a:alumno);
+var
+  nue:lista;
+begin
+  new(nue);
+  nue^.dato:=a;
+  nue^.sig:=L;
+  L:=nue;
+end;
+
+function cumple(p:vectorpresente):boolean;
+var
+  cant,i:integer;
+begin
+  cant:=0;
+  for i := 1 to 12 do begin
+    if(p[i]) then 
+      cant:=cant + 1;
+  end;
+  cumple := (cant >= 8);
+end;
+
+
+procedure cargarlistanueva(L:lista ; var LN:lista);
+var
+  i:integer;
+begin
+  while(L<>nil)do begin
+     if(cumple(l^.dato.presente)) then
+         insertaradelante(LN,l^.dato);
+     l:=l^.sig;
+  end;
+end;
+
+
+function sin0(undni:integer):boolean;
+var 
+  dig,digito0:integer;
+begin
+  digito0:=0;
+  while(undni <> 0)AND(digito0=0) do begin
+     dig:= undni MOD 10;
+     if(dig = 0)then
+        digito0:=digito0+1;
+     undni:=undni DIV 10;
+  end;
+  sin0 := (digito0 = 0);
+end;
+
+procedure maximo(v:vectorcontador);
+var
+  i,max,turno:integer;
+begin
+  max:=-1;
+  for i:= 1 to 4 do begin
+     if(v[i]>max)then begin
+       max:=v[i];
+       turno:=i;
+     end;
+  end;
+  writeln(turno)
+end;
+
+procedure recorrerlistanueva(L:lista);
+var
+   v:vectorcontador;
+   cantsin0:integer;
+begin
+   inicializarvector(v);
+   cantsin0:=0;
+   while(L<>nil) do begin
+     if(l^.dato.nota >= 8) then
+        writeln(l^.dato.nomyape,l^.dato.DNI);
+     v[l^.dato.turno]:=v[l^.dato.turno] + 1;
+     if(sin0(l^.dato.DNI))then
+        cantsin0:=cantsin0 +1;
+     l:=l^.sig;
+   end;
+   writeln(cantsin0);
+   maximo(v);
+end;
+   
+          
+
+PP
+var
+  lis,LN:lista;
+begin
+  lis:=nil;
+  LN:=nil;
+  cargarlista(lis);//se dispone
+  cargarlistanueva(lis,LN);
+  recorrerlistanueva(LN);
+end;

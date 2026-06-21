@@ -1,0 +1,112 @@
+program ej14;
+const
+dimF= 31;
+Type
+	prestamos= record
+		nroPrestamo: integer;
+		ISBN: integer;
+		nroSocio: integer;
+		dia: 1..dimF;
+	end;
+	vecCont= Array[1..dimF]of integer;
+	prest2= record
+		ISBN: integer;
+		cantPrestamos: integer;
+	end;
+	lista= ^nodo;
+	nodo= record
+		dato:prest2;
+		sig: lista;
+	end;
+	
+procedure leerPrestamo(var p: prestamo);
+begin
+	readln(p.ISBN);
+	if(p.ISBN <> -1)then begin
+		readln(p.nroPrestamo);
+		readln(p.nroSocio);
+		readln(p.dia);
+	end;
+end;
+
+procedure insertarAtras(var L, ult: lista; p: prest2);
+var
+	nue, act: lista;
+begin
+	new(nue);
+	nue^.dato:= p;
+	nue^.sig:= nil;
+	if(L <> nil)then
+		ult^.sig:= nue
+	else
+		L:= nue;
+	ult:= nue;
+end;
+
+procedure inicializarCont(var ve: vecCont);
+var
+	i: integer;
+begin
+	for i:= 1 to dimF do
+		ve[i]:= 0;
+end;
+
+function esPar(unNum: integer): boolean;
+begin
+	esPar:= unNum MOD 2 = 0;
+end;
+
+procedure leerInformacion(var listaNueva, ult: lista; var vec: vecCont);
+var
+	total, cumple,isbnAux, cantPrestamos: integer;
+	prom: real;
+	p: prestamo;
+	pr: prest2;
+begin
+	total:= 0;
+	cumple:= 0;
+	inicializarCont(vec);
+	leerPrestamo(p);
+	while(p.ISBN <> -1)do begin
+		isbnAux:= p.ISBN;
+		cantPrestamos:= 0;
+		while(p.ISBN <> -1)AND(isbnAux = p.ISBN)do begin
+			cantPrestamos:= cantPrestamos +1;
+			vec[p.dia]:= vec[p.dia] +1;
+			total:= total +1;
+			if(p.nroPrestamo MOD 2 = 1)AND(p.nroSocio MOD 2 = 0)then
+				cumple:= cumple +1;
+			leerPrestamo(p);
+		end;
+		pr.ISBN:= isbnAux;
+		pr.cantPrestamos:= cantPrestamos;
+		insertarAtras(listaNueva, ult, pr);	// lista para inciso A
+	end;
+	prom:= (cumple / total * 100);
+	writeln('El porcentaje de promedios con nro prestamo impar y nro de socio par es de ',prom:0:2);
+	// inciso C
+end;
+
+procedure buscarMin(ve: vecCont);	// inciso B
+var
+	i, min, posMin: integer;
+begin
+	min:= 9999;
+	for i:= 1 to dimF do begin
+		if(ve[i] < min)then begin
+			min:= ve[i];
+			posMin:= i;
+		end;
+	end;
+	writeln('El dia que menos presto es ',posMin);
+end;
+
+var
+	cont: vecCont;
+	pri, ult: lista;
+begin
+	pri:= nil;
+	ult:= nil;
+	leerInformacion(pri, ult, cont);	// hace inciso A, C y carga para B
+	buscarMin(cont);	// hace inciso B
+end;

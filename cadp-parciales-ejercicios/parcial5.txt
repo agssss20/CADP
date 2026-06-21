@@ -1,0 +1,164 @@
+program ej; 
+type
+  subM:1..12;
+  subC:0..10;
+  subD:1..10;
+  
+  empleado=record
+     codigoE:integer;
+     apellido:string;
+     nombre:string;
+     departamento:subD;
+     añodeCon:integer;
+     calificacion:vectorcalificiacion;
+  end;
+  lista=^nodo;
+  nodo=record
+    dato:empleado;
+    sig:lista;
+  end;
+
+ vectorcalificacion=array[subM] of subC;
+ 
+ vectorcontador=array[subD] of integer;
+
+procedure leerinfo(var e:empleado);
+var 
+  i:integer;
+begin
+  readln(e.codigoE);
+  if(e.codigoE<>-1) then begin
+    readln(e.apellido);
+    readln(e.nombre);
+    readln(e.departamento);
+    readln(e.añodeCon);
+    for i:= 1 to 12 do begin
+      readln(e.calificacion[i]);
+  end;
+end;
+
+procedure insertaradelante(var L:lista;e:empleado);
+var
+  nue:lista;
+begin
+  new(nue);
+  nue^.dato:=e;
+  nue^.sig:=L;
+  l:=nue;
+end;
+
+procedure cargardatos(var L:lista);
+var
+  e:empleado;
+begin
+  leerinfo(e);
+  while(e.codigoE<>-1)do begin
+     insertaradelante(L,e);
+     leerinfo(e);
+  end;
+end;
+
+procedure inicializarvector(var v:vectorcontador);
+var 
+  i:integer;
+begin
+  for i := 1 to 10 do begin
+     v[i]:=0;
+  end;
+end;
+
+procedure insertarordenado(var L:lista;e:empleado);
+var
+  ant,act,nue:lista;
+begin
+  new(nue);
+  nue^.dato:=e;
+  ant:=L;
+  act:=L;
+  while(act<>nil)AND(act^.dato.nombre<e.nombre) do begin
+    ant:=act;
+    act:=act^.sig;
+  end;
+  if(act=ant) then
+     L:=nue;
+  else
+    ant^.sig:=nue;
+  nue^.sig:=act;
+end;
+
+function impares(uncodigo:integer):boolean;
+var
+  dig,impar:integer;
+begin
+  impar:=0;
+  while(uncodigo<>0) AND (impar <> 3) do begin
+     dig:=uncodigo MOD 10;
+     if(dig MOD 2 = 1) then
+           impar:=impar+1;
+     uncodigo:= uncodigo DIV 10;
+  end;
+  impares:= (impar=3);
+end;
+
+procedure maximos(unape:string;aux:real;var prom1,prom2:real;var ape1,ape2:string);
+begin
+   if(prom1<aux) then begin
+      prom2:=prom1;
+      ape2:=ape1;
+      prom1:=aux;
+      ape1:=unape;
+   end;
+   if(prom2<aux) then begin
+     prom2:=aux;
+     ape2:=unape;
+   end;
+end;
+
+
+procedure recorrer(L:lista;var LN:lista);
+var
+ vec:vectorcontador;
+ i,cont:integer;
+ prom1,prom2:real;
+ ape1,ape2:string;
+begin
+  prom1:=-1;prom2:=-1;
+  inicializarvector(vec);
+  while(L<>nil) do begin
+      cont:=0;
+      aux:=0;
+      if(l^.dato.añodeCon < 2013) then begin
+           vec[l^.dato.departamento]:=vec[l^.dato.departamento] + 1;
+      end;
+      for i:= 1 to 12 do begin
+         if(l^.dato.calificacion[i] <> 0)then begin 
+              cont:=cont+1;
+              aux:=aux + l^.dato.calificacion[i];
+         end;
+      end;
+      if(cont>8) then begin
+             aux:=aux/cont;
+             maximos(l^.dato.apellido,aux,prom1,prom2,ape1,ape2);
+      end;
+      if(impares(l^.dato.codigoE)) then begin 
+           if((l^.dato.añodeCon=>2010)AND(l^.dato.añodeCon<=2015)) then
+                 insertarOrdenado(LN,l^.dato);
+      end;
+      l:=l.sig;
+  end;
+  for i:= 1 to 10 do begin 
+      writeln(i,vec[i]);
+  end;
+  writeln(ape1,ape2);
+end;
+
+PP
+var
+  lis,LN:lista;
+begin
+  lis:=nil;
+  LN:=nil;
+  cargardatos(lis);
+  recorrer(lis,LN);
+end;
+  

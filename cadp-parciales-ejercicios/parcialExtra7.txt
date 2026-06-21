@@ -1,0 +1,84 @@
+program ej3;
+Type
+	viaje= record
+		num: integer;
+		codAuto: integer;
+		origen: string;
+		destino: string;
+		kmRecorridos: real;
+	end;
+	
+	lista= ^nodo;
+	nodo= record
+		dato: viaje;
+		sig: lista;
+	end;
+
+procedure cargarLista(var L: lista);	// se dispone
+
+procedure verificarMaximos(cod: integer; kms: real; var max1, max2: real; var codMax1, codMax2: integer);
+begin
+	if(kms > max1)then begin
+		max2:= max1;
+		codMax2:= codMax1;
+		max1:= kms;
+		codMax1:= cod;
+	end else
+		if(kms > max2)then begin
+			max2:= kms;
+			codMax2:= cod;
+		end;
+end;
+
+procedure insertarOrdenado(var L: lista; v: viaje); // num viaje (num);
+var
+	nuevo, anterior, actual: lista;
+begin
+	new(nuevo);
+	nuevo^.dato:= v;
+	actual:= L;
+	anterior:= L;
+	while(actual <> nil)and(actual^.dato < v.num)do begin
+		anterior:= actual;
+		actual:= actual^.sig;
+	end;
+	if(anterior = actual)then begin
+		nuevo^.sig:= L;
+		L:= nuevo;
+	end
+	else
+		anterior^.sig:= nuevo;
+	nuevo^.sig:= actual;
+end;
+
+procedure recorrerLista(L: lista; var ListaNueva: lista;var codMax1, codMax2: integer);
+var
+	codAux: integer;
+	cantKms, max1, max2:= real;
+begin
+	max1:= -1;
+	max2:= -1;
+	while(L <> nil)do begin
+		codAux:= L^.dato.codAuto;
+		cantKms:= 0;
+		while(L <> nil)and(L^.dato.codAuto = codAux)do begin
+			cantKms:= cantKms + L^.dato.kmRecorridos;
+			if(L^.dato.kmRecorridos > 5)then
+				insertarOrdenado(listaNueva, L^.dato);
+			L:= L^.sig;
+		end;
+		verificarMaximos(codAux, cantKms, max1, max2, codMax1, codMax2);
+	end;
+end;
+
+var
+	pri, listaNueva: lista;
+	codMax1, codMax2: integer;
+Begin
+	pri:= nil;
+	listaNueva:= nil;
+	cargarLista(pri);	// se dispone
+	recorrerLista(pri, listaNueva, codMax1, codMax2);
+	writeln('El auto que mas recorrio es el ',codMax1);
+	writeln('El segundo que mas recorrio es el ',codMax2);
+end.

@@ -1,0 +1,138 @@
+program ej;
+type
+  sub=1..28;
+  
+  subF=1..27;
+  
+  subC=0..10;
+
+  jugador=record
+    codigojugador:integer;
+    apeynom:string;
+    codequipo:sub;
+    añoN:integer;
+    calificacion:vectorfechas;
+  end;
+
+  lista=^nodo;
+  nodo=record
+    dato:jugador;
+    sig:lista;
+  end;
+   
+  vectorfechas = array [subF] of subC;//se dispone
+  
+  vectorcontador = array [sub] of integer;
+
+
+procedure cargarlista(var l:lista);// se dispone
+
+
+procedure inicializarvector(var ve:vectorcontador);
+var 
+  i:integer;
+begin
+  for i:=1 to 27 do begin
+     ve[i]:= 0;
+  end;
+end;
+
+procedure insertarordenado(var L:lista; j:jugador);
+var
+   ant,act,nue:lista;
+begin
+  new(nue);
+  nue^.dato:=j;
+  act:=L;
+  ant:=L;
+  while(act<>nil)AND(act^.dato.codigojugador <  j.codigojugador) do begin
+     ant:=act;
+     act:=act^.sig;
+  end;
+  if(act=ant) then
+     L:=nue;
+  else 
+     ant^.sig:=nue;
+  nue^.sig:=act;
+end;
+
+function impares(codJ:integer):boolean
+var
+  dig,impar:integer;
+begin
+  impar:=0;
+  while(codJ<>0)do begin
+     dig:= codJ MOD 10;
+     if(dig MOD 2=1) then
+         impar:=impar+1;
+     codJ:= codJ DIV 10;
+  end;
+  impares:= (impar = 3)
+end;
+
+
+procedure maximos(uncod:integer;var cod1,cod2:integer;aux:real;var prom1,prom2:real);
+begin
+  if(prom1<aux)then begin
+     prom2:=prom1; 
+     cod2:=cod1;
+     prom1:=aux;
+     cod1:=uncod;
+  end;
+  else if(prom<aux)then begin
+     prom2:=aux;
+     cod2:=uncod;
+  end;
+end;
+    
+
+procedure recorrer(L:lista ; var LN:lista);
+var
+  j,cont,cod1,cod2:integer;
+  prom1,prom2,aux:real;
+  ve:vectorcontador;
+begin
+  prom1:=-1;prom2:=-1;
+  inicializarvector(ve);
+    while(L<>nil) do begin
+      cont:=0;
+      aux:=0;
+      if(L^.dato.añoN < 1987) then
+          ve[L^.dato.codequipo]:=ve[L^.dato.codequipo]+1;
+      for j:= 1 to 27 do begin
+          if(L^.dato.calificacion[j] <> 0) then begin
+             aux:= aux + L^.dato.calificacion[j];
+             cont:=cont + 1;
+          end;
+      end;
+      if(cont > 14) then begin
+         aux:= aux / cont
+         maximos(L^.dato.codequipo,cod1,cod2,aux,prom1,prom2);
+      end;
+      if(impares(L^.dato.codigojugador))then begin
+         if((L^.dato.añoN>=1983)and(L^.dato.añoN<=1990)) then
+              insertarordenado(LN,L^.dato);
+      end;
+      l:=l.sig;
+    end;
+    for j:= 1 to 28 do begin
+          writeln(ve[j]);
+    end;
+    writeln(cod1,cod2)
+end;  
+  
+
+
+
+
+PP
+
+var
+  lis,LN:lista;
+begin
+   lis:=nil;
+   LN:=nil;
+   cargarlista(lis);//se dispone
+   recorrer(lis,LN);
+end;
+

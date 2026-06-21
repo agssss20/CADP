@@ -1,0 +1,143 @@
+program ej;
+type
+  subP=1..10;
+  subI=1..4;
+
+  pais=record
+    nombre:string;
+    cantparticipaciones:subP;
+    info:vectorparticipacion;
+  end;
+  participacion=record
+    año:integer;
+    instancia:subI;
+  end;
+  lista=^nodo;
+  nodo=record
+    dato:pais;
+    sig:lista;
+  end;
+  
+  vectorparticipacion = array [subP] of participacion;// se dispone
+
+  vectorcontador = array [subP] of integer;
+
+procedure cargarlista(var l:lista);//se dispone
+
+procedure leerinfo(var p:participacion);
+begin
+  readln(p.año);
+  readln(p.instancia);
+end;
+
+procedure leervector(var v:vectorparticipacion);
+var
+  i:integer;
+  p:participacion;
+begin
+  for i := 1 to 10 do begin
+     leerinfo(p);
+     v[i]:=p;
+  end;
+end;
+
+procedure leerdato(var p:pais);
+begin
+  readln(p.nombre);
+  readln(p.cantparticipaciones);
+  leervector(p.info);
+end;
+
+procedure cargardato(var L:lista);
+var
+  p:pais;
+begin
+  leerdato(p);
+  insertaradelante(L,p);
+end;
+
+procedure insertaradelante(var L:lista;p:pais);
+var
+  nue:lista;
+begin
+  new(nue);
+  nue^.dato:=p;
+  nue^.sig:=L;
+  L:=nue;
+end;
+
+procedure inicializarvector(var v:vectorcontador);
+var
+  i:integer;
+begin
+  for i := 1 to 10 do begin
+     v[i]:=0;
+  end;
+end;
+
+procedure minimos(unnombre:string; mefinales:integer;var nom1,nom2:string; var min1,min2:integer; );
+begin
+  if(mefinales<min1)then begin
+    min2:=min1;
+    nom1:=nom2;
+    min1:=mefinales;
+    nom1:=unnombre;
+  end;
+  else if(efinales<min2)then begin
+    min2:=mefinales;
+    nom2:=unnombre;
+  end;
+end;
+    
+
+
+
+procedure recorrer(L:lista);
+var
+  i,canttotal,cantparti,min1,min2,menosfinales:integer;
+  vec:vectorcontador;
+  nom1,nom2:string;
+  cantsuperiorfase:integer;
+begin
+  min1:=9999;
+  min2:=9999;
+  inicializarvector(vec);
+  canttotal:=0;
+  cartparti:=0;
+  while(L<>nil)do begin
+      cantsuperiorfase:=0;
+      canttotal:=canttotal + 1;
+      cantparti:=cantparti + L^.dato.cantpartcipaciones;
+      for i:=1 to 10 do begin
+        if(L^.dato.info.[i].año < 2020)AND(L^.dato.info.[i].instancia > 1)then
+            vec[L^.dato.cantparticipaciones]:=vec[L^.dato.cantparticipaciones] + 1;
+      end;
+      for i := 1 to 10 do begin
+        if(L^.dato.info.[i].instancia < 4)then
+           menosfinales:=menosfinales + 1;
+      end;
+      for i:=1 to 10 do begin
+        if(vec[i]<>0)then
+          cantsuperiorfase:=cantsuperiorfase + 1;
+      end;
+      writeln(cantsuperiorfase);
+      L:=L^.sig;
+  end;
+  minimos(L^.dato.nombre,menosfinales,nom1,nom2,min1,min2);
+  writeln(nom1,nom2);
+  writeln(cantparti/caonttotal);
+end;
+  
+      
+
+PP
+var
+  lis:lista;
+begin
+  lis:=nil;
+  cargarlista(lis);//se dispone
+  cargardato(lis);
+  recorrer(lis);
+end;
+
+  

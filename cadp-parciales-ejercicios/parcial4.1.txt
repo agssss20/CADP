@@ -1,0 +1,103 @@
+program ej;
+type
+  sub=1..300;
+  sub1=1..2;
+  venta=record
+    codigoIden:integer;
+    fecha:integer; 
+    formaCompra:sub1;{1=boleteria;2=online}
+    DNI:integer;
+    codVuelo:sub;
+    cantpasajes:integer;
+    montototal:real;
+  end;
+  lista=^nodo
+  nodo=record
+     dato:venta;
+     sig:lista;
+  end;
+
+  vectorvuelos=array [sub] of integer;// se dispone
+
+procedure cargarvector(var v:vectorvuelos);//se dispone
+
+procedure leerinfo(var v:venta);
+begin
+   readln(v.DNI);
+   if(v.DNI <> -1) then begin
+      readln(v.codigoIden);
+      readln(v.fecha);
+      readln(v.formaCompra);
+      readln(v.codVuelo);
+      readln(v.cantpasajes);
+      readln(v. montototal);
+   end;
+end;
+
+procedure insertarordenado(var L:lista; v:venta);
+var
+  act,ant,nue:lista;
+begin
+  new(nue);
+  nue^.dato:=v;
+  act:=L;
+  ant:=L;
+  while(act<>nil)AND(act^.dato.DNI < v.DNI) do begin
+     ant:=act;
+     act:=act^.sig;
+  end;
+  if(act=ant) then
+     L:=nue;
+  else 
+     ant^.sig:=nue;
+  nue^.sig:=act;
+end;
+
+
+procedure cargarlista(var L:lista);
+var
+  v:venta;
+begin
+  leerinfo(v);
+  while(v.DNI <> -1) do begin
+     insertarordenado(L,v);
+     leerinfo(v);
+  end;
+end;
+
+procedure recorrerlista(L:lista;var v:vectorvuelos);
+var
+  montototal:real;
+  dniaux,i,cantLlenos:integer;
+begin
+  cantLlenos:=0;
+  while(l<>nil)do begin
+     dniaux:=L^.dato.DNI;
+     montototal:=0;
+     while(L<>nil)AND (L^.dato.DNI=dniaux) do begin
+        if(L^.dato.formaCompra=2) then
+           montototal:=montototal + L^.dato.montototal;
+        v[L^.dato.codVuelo]:=v[L^.dato.codVuelo] - L^.dato.cantpasajes;
+        l:=l^.sig;
+     end;
+     writeln(dniaux,montototal);
+  end;
+  for i:= 1 to 300 do begin
+     if(v[i]=0)then
+        cantLlenos:=cantLlenos + 1;
+  writeln(cantLlenos);
+end;
+        
+  
+
+PP
+var
+  lis:lista; 
+  vec:vectorvuelos;
+begin
+  lis:=nil;
+  cargarvector(vec);// se dispone
+  cargarlista(lis);
+  recorrerlista(lis,vec);
+end;
+  

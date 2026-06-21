@@ -1,0 +1,143 @@
+program ej;
+  dimf=12;
+type 
+  subM=1..dimf;
+  sub=1..20;
+  subC=0..10;
+  libro=record
+    codigoL:integer;
+    titulo:string;
+    autor:string;
+    codG:sub;
+    añoP:integer;
+    calificacionM:vectorcalificacion;
+  end;
+  lista=^nodo;
+  nodo=record
+     dato:libro;
+     sig:lista;
+  end;
+
+  vectorContador[sub] of integer;
+  
+  vectorcalificacion=array[subM] of subC;//se dispone
+
+
+procedure cargarlista(var L:lista)// se dispone
+
+
+procedure inicializarvec(var v:vectorcontador);
+
+var
+  i:integer;
+begin
+  for i := 1 to 20 do begin
+     v[i]:=0;
+  end;
+end;
+
+
+procedure maximos(untitulo:string; var titulo1,titulo2:string; aux:real; var prom1,prom2:real);
+begin
+   if(prom1<aux) then begin
+      prom2:=prom1;
+      titulo2:=titulo1;
+      prom1:=aux;
+      titulo1:=untitulo;
+   end;
+   else if(prom2<aux) then begin
+     prom2:=aux;
+     titulo2:=untitulo;
+   end;
+end;
+
+procedure insertarordenado(var L:lista; LI:libro);
+var
+  ant,act,nue:lista;
+begin
+  new(nue);
+  nue^.dato:=LI;
+  act:=L;
+  ant:=L;
+  while(act<>nil)AND(act^.dato.autor < LI.autor) do begin
+    ant:=act;
+    act:=act^.sig;
+  end;
+  if(act=ant)then
+     L:=nue;
+  else
+    ant^.sig:=nue;
+  nue^.sig:=act
+end;
+
+
+function pares(codlibro:integer):boolean;
+var
+  dig,par:integer;
+begin
+  par:=o;
+  while(codlibro<>0) do begin
+    dig:=codlibro MOD 10 
+    if(dig MOD 2=0)then
+      par:= par+1;
+    codlibro:= codlibro DIV 10 ;
+  end;
+  pares:= (par = 4);
+end;
+
+
+
+procedure recorrer(L:lista;var LN:lista;);
+var
+  j,cont:integer;
+  vec:vectorContador;
+  prom1,prom2,aux:real;
+  titulo1,titulo2:string;
+  
+begin
+  inicializarvec(vec);
+    while(L<>nil) do begin
+      cont:=0;
+      if(L^.dato.añoP < 2000)then
+         vec[L^.dato.codG]:= vec[L^.dato.codG] + 1;
+      for j:= 1 to dimf do begin 
+         if(L^.dato.calificacionM[j] <> 0) then begin
+             aux:= aux + L^.dato.calificacionM[j];
+             cont:= cont + 1;
+         end;
+      end;
+      if(cont > 6) then begin
+         aux:= aux/cont
+         maximos(L^.dato.titulo,titulo1,titulo2,aux,prom1,prom2);
+      end;
+      if(pares(L^.dato.codigoL))then begin
+           if((L^.dato.añoP=>1995)AND(L^.dato.añoP<=2005)) then
+                  insertarordenado(LN,L^.dato)
+       end;
+       l:=l.sig;
+   end;
+   for j:= 1 to dimf do begin 
+        writeln(vec[j]);
+   end;
+   writeln(titulo1, titulo2);
+end;
+
+
+
+PP
+var 
+  LN,lis:lista;
+  vec:vectorLibro;
+begin
+  LN:=nil;
+  lis:=nil;
+  cargarlista(lis);// se dispone
+  recorrer(lis,LN);
+end;
+  
+  
+  
+
+
+    
+  

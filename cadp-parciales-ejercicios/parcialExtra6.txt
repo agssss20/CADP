@@ -1,0 +1,124 @@
+program ej;
+const 
+  dimf=8;
+type 
+  sub=1..dimf;
+  artista=record
+    nombre:string;
+    genero:sub;
+    cantRe:integer;
+    verificado:boolean;
+  end;
+  lista=^nodo;
+  nodo=record
+    dato:artista;
+    sig:lista;
+  end;
+
+  vectorContador= array [sub] of integer ;
+
+procedure cargarlista (var L:lista); // se dispone
+
+procedure agregarAdelante(var L:lista , a:artista);
+var
+  nue:lista;
+begin
+  new(nue);
+  nue^.dato:=a;
+  nue^.sig:=L;
+  l:=nue;
+end;
+
+procedure maximos(ve:vectorContador);
+var 
+  cod1,cod2,max1,max2,i:integer;
+begin 
+  max1:-1;max2:-1;
+  for i:= 1 to dimf do begin
+     if(ve[i]>max1) then begin
+        max2:=max1;
+        cod2:=cod1;
+        max1:=ve[i];
+        cod1:= i;
+      end;
+     else if(ve[i]>max2) the begin
+        max2:=ve[i];
+        cod2:= i;
+     end;
+   end;
+  writeln(cod1,cod2);
+end;
+
+function descomponer(cantRe:integer):boolean;
+var 
+  dig,SumaI,SumaP:integer;
+begin
+  SumaI:=0;SumaP:=0;
+  while(cantRe<>0) do begin
+     dig:=cantRe MOD 10;
+     if(dig MOD 2 = 0) then
+        sumaP:=sumaP + dig;
+     else
+        sumaI.=sumaI + dig:
+     cantRe:=cantRe DIV 10;
+   end;
+   descomponer:= (sumaI=sumaP);
+end;
+
+procedure inicializarVector(var ve:vectorContador);
+var 
+  i:integer;
+begin
+  for i := 1 to dimf do begin
+     ve[i]:=0;
+  end;
+end;
+
+
+procedure recorrerLista(L:lista;var LN:lista; var ve:vectorContador);
+var
+  total,cant:integer;
+  por:real
+begin
+  total:=0;
+  cant:=0;
+  inicializarVector(ve);
+  while(L<>nil) do begin
+    if(L^.dato.verificado)then begin
+      ve[L^.dato.genero]:=ve[L^.dato.genero] + 1;
+      if(L^.dato.cantRe<1000000) then
+         agregarAdelante(LN,L^.dato);
+    total:=total + 1;
+    if(L^.dato.genero=2) AND (descomponer(L^.dato.cantRe)) then
+         cant:=cant + 1;
+    L:=L^.sig;
+  end;
+  por:= cant/total*100;
+  writeln(prom);
+end;
+
+(PP)
+var
+  lis,listaNueva:lista;
+  Vec:vectorContador;
+Begin
+  lis:=nil;
+  listaNueva:=nil;
+  cargarlista(lis);// se dispone
+  recorrerLista(lis,listanueva,vec);
+  maximos(vec);
+end;
+  
+  
+  
+  
+
+
+
+
+
+
+
+
+
+    

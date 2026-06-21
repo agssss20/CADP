@@ -1,0 +1,131 @@
+program ej;
+const
+  dimf=5;
+type
+  sub=1..dimf;
+  sesion=record
+    titulo:string;
+    artista:string;
+    genero:sub;
+    añodeE:integer;
+    cantrepro:integer;
+  end;
+  lista=^nodo;
+  nodo=record
+    dato:sesion;
+    sig:lista;
+  end;
+  
+  vectorcontador[sub] of integer;
+
+procedure cargarlista(var L:lista);// se dispone
+
+
+procedure inicializarvector(var ve:vectorcontador);
+var
+  i:integer;
+begin
+  for i:= 1 to dimf
+     ve[i]:=0;
+  end,
+end;
+
+
+procedure minimos(v:vectorcontador);
+var
+  min1,min2,cod1,cod2,i:integer;
+begin
+  min1:=9999;min2:=9999;
+  for i:= 1 to dimf
+     if(v[i] < min1) the begin
+         min2:=min1;
+         cod2:=cod1;
+         min1:=v[i];
+         cod1:=i;
+     end;
+     else if(v[i]<min2) then begin
+         min2:=v[i];
+         cod2:=i;
+     end;
+  end;
+  writeln(cod1,cod2);
+end;
+
+procedure insertarordenado(var L:lista; s:sesion);
+var
+  ant,act,nue:lista;
+begin
+  new(nue);
+  nue^.dato:=s;
+  act:=L;
+  ant:=L;
+  while(act <> nil)AND(act^.dato.añodeE < s.añodeE) do begin
+      ant:=act;
+      act:=act^.sig;
+  end;
+  if(act=ant) then
+      L:=nue;
+  else
+      act^.sig:=nue;
+  nue^.sig:=act;
+end;
+
+function impares(cantre:integer):boolean;
+var
+  dig,suma:integer
+begin
+  suma:=0;
+  while(cantre<>0)do begin
+     dig:= cantre MOD 10;
+     suma:= suma + dig;
+     cantre := cantre DIV 10;
+  end;
+  impares := (suma MOD 5 = 0);
+end;
+
+procedure recorrerlista(L:lista,var LN:lista;var v:vectorcontador);
+begin
+   while(L<>nil)do begin
+      v[l^.dato.genero]:=v[l^.dato.genero] + l^.dato.cantrepro;
+      if((l^.dato.genero = 1) AND (l^.dato.genero = 3)) then begin
+          if(impares(l^.dato.cantrepro)) then
+               insertarordenado(LN,l^.dato);
+      end;
+      l:=l^.sig;
+   end;
+end;
+
+procedure recorrernueva(LN:lista);
+var
+  aux,cantsesion,cantreproducciones:integer;
+begin
+  while(LN<>nil) do begin
+      aux:=LN^.dato.añodeE;
+      cantsesion:=0;
+      cantreproducciones:=0;
+      while(LN<>nil)AND(LN^.dato.añodeE = aux) do begin
+            cantsesion:=cantsesion +1;
+            cantreproducciones:= cantreproducciones + LN^.dato.cantrepro;
+            LN:=LN^.sig;
+      end;
+      writeln(aux,cantsesion,cantreproducciones);
+  end;
+end;
+      
+
+
+PP
+var
+  lis,LN:lista;
+  vec:vectorcontador
+begin
+  lis:=nil;
+  LN:=nil;
+  cargarlista(lis);//se dispone 
+  inicializarvector(vec);
+  recorrerlista(lis,LN);
+  recorrernueva(LN);
+  minimos(vec);
+end;
+  
+  

@@ -1,0 +1,184 @@
+program ej;
+const
+  dimf=20;
+type
+  subC=1..20;
+  categoria=record
+    nombre:string;
+    precioxkilo:real;
+  end;
+  compra=record
+    DNI:integer;
+    categoria:subC;
+    kilos:real;
+  end;
+  lista=^nodo;
+  nodo=record
+    dato:comprar;
+    sig:lista;
+  end;
+
+  vectorcategoria = array[subC] of categoria; //se dispone
+
+  vectorcontador = array [subC] of integer;
+
+
+
+procedure cargarcategoria(var v:vectorcategoria);//se dispone
+
+procedure inicializarvector(var v:vectorcontador);
+var
+  i:integer;
+begin
+  for i:=1 to 20 do begin
+    v[i]:=0;
+  end;
+end;
+
+procedure insertaroadelante(var L:lista ; c:compra);
+var
+  nue:lista;
+begin
+  new(nue);
+  nue^.dato:=c;
+  nue^.sig:=L;
+  L:=nue;
+end;
+
+procedure leerinfo(var c:compra);
+begin
+   readln(c.DNI);
+   if(c.DNI <> -1)then begin
+    readln(c.categoria);
+    readln(c.kilos);
+   end;
+end;
+
+procedure cargarlista(var L:lista);
+var
+ c:compra;
+begin
+ leerinfo(c);
+ while(c.DNI <> -1)do begin
+   insertaradelante(L,c);
+   leerinfo(c);
+ end;
+end;
+
+procedure inicializarvector(var v:vectorcontador);
+var
+  i:integer;
+begin
+  for i:=1 to 20 do begin
+     v[i]:=0;
+  end;
+end;
+
+
+function impares(undni:integer):boolean;
+var
+  dig,impar:integer;
+begin
+  impar:=0;
+  while(undni<>0)AND(impar<=5)do begin
+     dig:=undni MOD 10;
+     if(dig MOD 2= 1)then
+        impar:=impar+1;
+     undni:=undni DIV 10;
+  end;
+  impares:= (impar >= 5);
+end;
+
+procedure minimo(dni:integer;gasto:real);
+var
+  min:real;
+  dnimin:integer;
+begin
+  min:=9999;
+  if(gasto<min)then begin
+     min:=gasto;
+     dnimin:=dni;
+  end;
+  writeln(dnimin,min);
+end;
+
+procedure recorrerlista(L:lista; vec:vectorcategoria;); 
+var
+  gastoactual:real;
+  dniaux,canttotal:integer;
+  v:vectorcontador;
+begin
+  inicializarvector(V);
+  canttotal:=0;
+  while(L<>nil)do begin
+    dniaux:=l^.dato.DNI;
+    gastoactual:=0;
+    while(L<>nil)AND(dniaux=l^.dato.DNI)do begin
+        gastoactual:=gastoactual + (l^.dato.kilos*vec[l^.dato.categoria].precioxkilo);
+        v[l^.dato.categoria]:=v[l^.dato.categoria] + 1;
+        if(impares(l^.dato.DNI))then
+             canttotal:=canttotal + 1;
+        L:=L^.sig;
+    end;
+    minimo(dniaux,gastoactual);
+  end;
+  for i:=1 to 20 do begin
+     writeln(i,v[i])
+  end;
+  writeln(canttotal)
+end;
+        
+
+  
+PP
+var
+  dimen:integer;
+  lis:lista;
+  vec:vectorcategoria;
+begin
+  lis:=nil;
+  cargarcategoria(vec);//se dispone
+  cargarlista(lis);
+  recorrerlista(lis);
+end;
+
+
+
+
+genere:
+
+actualice:
+
+informarla:
+
+implementar:
+
+
+
+
+procedure cargarvector(var v:vectorcategoria;var diml:integer);
+var
+  c:categoria;
+begin
+  diml:=0;
+  leerinfo(c);
+  while(diml < dimf) AND (c.codigo<>-1) do begin
+    diml:=diml+1;
+    v[diml]:=c;
+    leerinfo(c);
+  end;
+end;
+
+leer un vector de registro:
+
+procedure cargarvector(var v:vectorcategoria);
+var
+  i:integer;
+  c:categoria;
+begin
+  for i := 1 to 20 do begin
+      leerinfo(c);
+      v[i]:=c;
+  end;
+end;
+    

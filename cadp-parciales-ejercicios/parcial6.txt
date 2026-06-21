@@ -1,0 +1,197 @@
+program ej;
+const
+  dimf=5;
+type
+  sub=1..dimf;
+  sesion=record
+    titulo:string;
+    nombre:string;
+    genero:sub;
+    cantvi:integer;
+  end;
+  lista=^nodo;
+  nodo=record
+    dato:sesion;
+    sig:lista;
+  end;
+
+  vectorcontador=array[sub] of integer;
+
+procedure insertarordenado(var L:lista; s:sesion);
+var
+  ant,act,nue:lista;
+begin
+  new(nue);
+  nue^.dato:=s;
+  ant:=L;
+  act:=L;
+  while(act<>nil)AND(act^.dato.titulo < s.titulo) do begin
+    ant:=act;
+    act:=act^.sig;
+  end;
+  if(act=ant) then 
+     L:=nue;
+  else )
+     ant^.sig:=nue;
+  nue^.sig:=act;
+  end;
+end;
+    
+preocedure inicializarvecotr(var v:vectorcontador);
+var 
+  i:integer;
+begin
+  for i:= 1 to dimf do begin
+    v[i]:=0;
+  end;
+end;
+
+
+function descomponer(cantvisua:integer):boolean;
+var
+  dig,par,impar:integer;
+begin
+  par:=0;
+  impar:=0;
+  while(cantvisua<>0) do begin
+    dig:=cantvisua MOD 10 ;
+    if(dig MOD 2 = 0)then
+       par:= par +1 ;
+    else
+       impar:=impar + 1;
+    cantvisua:=cantvisua DIV 10;
+  end;
+  descomponer:= par=impar ;
+end;
+
+procedure leersesion(var s:sesion);
+begin
+   readln(s.titulo);
+   readln(s.nombre);
+   readln(s.genero);
+   readln(s.cantvi);
+end;
+  
+
+procedure cargarlista(var L:lista);
+var
+  s:sesion;
+begin
+  repeat
+     leersesion(s);
+     insertarordenado(L,s);
+  until(s.nombre="Peso Pluma");
+end;
+
+procedure maximos(v:vectorcontador);
+var
+  i,max1,max2,cod1,cod2:integer;
+begin
+  max1:=-1;
+  max2::=-1;
+  for i := 1 to dimf do begin
+    if(v[i]>max1)then begin
+       max2:=max1;
+       cod2:=cod1;
+       max1:=v[i];
+       cod1:=i;
+    end;
+    else if (v[i]>max2) then begin
+       max2:=v[i];
+       cod2:= i ;
+   end;
+ end;
+ writeln(cod1,cod2);
+end;
+
+procedure recorrerlista(L:lista ; var v:vectorcontador );
+var
+   cantR:integer;
+begin
+   cantR:=0;
+   inicializarvector(v);
+   while(L<>nil)
+      v[L^.dato.genero]:=v[L^.dato.genero]+ L^.dato.cantvi;
+      if(L^.dato.genero= 2) AND (descomponer(L^.dato.cantvi))then
+         cantR:=cantR+1;
+      L:=L^.sig;
+   end;
+   writeln(cantR);
+end;
+
+procedure eliminar(var L:lista ; t:string);
+var
+  ant,act:lista;
+begin
+  act:=L;
+  ant:=L;
+  while(act<>nil)AND(act^.dato,titulo < t)do begin
+    ant:=act;
+    act:=act^.sig;
+  end;
+  if(act^.dato.titulo=t) then begin
+    if(act=L) then begin
+      L:= L^.sig;
+    else
+       ant^.sig:=act^.sig;
+    dispose(act);
+  end;
+  else
+    writeln("el titulo no se encontro");
+end;
+
+
+PP
+var
+  lis:lista;
+  vec:vectorcontador;
+  titulo:string;
+begin
+  lis:=nil;
+  cargarlista(lis);
+  recorrerlista(lis,vec);
+  maximos(vec);
+  readln(titulo);
+  eliminar(lis,titulo);
+end;
+
+
+
+
+
+se repite el elemento:
+
+while(act<>nil)AND(act^.dato,titulo < t)do begin
+    ant:=act;
+    act:=act^.sig;
+end;
+while(act<>nil)AND(act.elem.titulo=t)
+   if(act=L)
+     L:=l.sig
+     ant:=L
+   else
+      ant.sig:=act.sig;
+   dipose(act)
+   if(ant=L)
+      act:=ant
+   else
+      act:=ant.sig
+end;
+
+
+
+
+vector:tener cierta cantidad de algo(un max(dimf)), ej:se dispone uan est de 200 alumnos(dimf) o a lo sumo 200 alumnos (diml),dependiendo del dato , puede ser integer , real , string
+vector de registro : para saberlo , me dan , 1 cantidad de algo exacta , va a ser 1 dato o elemento que tenga campos 
+ej, 200 alumnos , la info de cada alumno 
+for i:= 1 to 200 do 
+   v[i].codalbum:=v[i].codalbum + 1;
+
+
+lista:una est de datos , con info que no se la cantidad;
+
+
+
+
+
+    

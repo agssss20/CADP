@@ -1,0 +1,80 @@
+Alquiler de autos
+Una agencia de alquiler de autos está procesando los alquileres realizados por sus clientes.
+Para ello, dispone de una estructura de datos con todos los alquileres, ordenados por DNI del
+cliente. De cada alquiler se conoce: código de alquiler, año (entre 2000 y 2023), modelo del
+auto y DNI del cliente. Un cliente puede haber realizado más de un alquiler.
+Se solicita:
+
+a. Informar para cada año la cantidad de clientes que realizaron alquileres de autos modelo
+2010 o anteriores.
+
+b. Informar los códigos de los 5 alquileres con los modelos de autos más populares. Solo deben
+considerarse los modelos que hayan sido alquilados más de 4 veces.
+
+c. Implementar e invocar un módulo que elimine de la lista un alquiler cuyo código posea
+exactamente 2 dígitos pares y que hayan sido realizados en el segundo semestre de 2023.
+
+d. Generar una lista de DNIs de clientes y la cantidad de alquileres realizados en donde sea
+una cantidad impar, ordenada de mayor a menor cantidad de alquileres.
+
+program ej;
+type
+  subA=2000..2023;
+  alquiler=record
+    codalquiler:integer;
+    año:subA;
+    modeloA:string;
+    DNI:integer;
+  end;
+  lista=nodo;
+  nodo=record
+    dato:alquiler;
+    sig:lista;
+  end;
+  
+  vectorcontador = array [subA] of integer;
+
+procedure cargarlista(var L:lista);//se dispone
+
+procedure inicializarvector(var v:vectorcontador);
+var
+  i:integer;
+begin
+  for i := 2000 to 2023 do begin
+    v[i]:=0;
+  end;
+end;
+
+
+recorrerlista(l:lista;var LN:lista);
+var
+  cantalquilado,
+
+PP
+var
+  lis,LN:lista;
+begin
+  lis:=nil;
+  LN:=nil;
+  cargarlista(lis);//se dispone
+  recorrerlista(lis,LN);
+end;
+  
+
+
+
+maximos(v:vector);
+var
+  max1,max2,max3:integer;
+  pos1,pos2,pos3:integer;
+begin
+  if(v[i]<max1)
+   
+  else
+    
+  else
+  
+   
+
+  
+  
